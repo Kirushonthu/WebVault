@@ -1,0 +1,181 @@
+/* index.css — Minimal, modern popup for WebVault (icon-first) */
+
+/* --- Theme / vars --- */
+:root{
+  --bg: #ffffff;
+  --surface: linear-gradient(180deg,#f8fbff 0%, #ffffff 100%);
+  --accent-1: #1e90ff;    /* primary blue */
+  --accent-2: #3db0ff;    /* lighter blue */
+  --muted: #6b7280;
+  --border: #e6eefc;
+  --shadow: 0 6px 18px rgba(30,144,255,0.08);
+  --radius: 12px;
+  --gap: 10px;
+  --font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* --- Root / popup box --- */
+html, body {
+  margin: 0;
+  padding: 12px;
+  width: 360px;               /* default popup width (Chrome max ~360-400) */
+  min-width: 300px;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  background: var(--bg);
+  color: #111827;
+  -webkit-font-smoothing:antialiased;
+}
+
+.container {
+  background: var(--surface);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+
+
+#logo {
+  width:56px;               /* good size for popup */
+  height:56px;
+  border-radius:14px;       /* rounded square icon */
+  display:block;
+  object-fit:cover;
+  box-shadow: 0 4px 10px rgba(30,144,255,0.12);
+  background: linear-gradient(180deg,var(--accent-1),var(--accent-2));
+  padding:6px;              /* keeps icon crisp on white edges */
+}
+
+/* --- Input --- */
+#input-el {
+  width:100%;
+  box-sizing:border-box;
+  padding:10px 12px;
+  border-radius:8px;
+  border: 1px solid var(--border);
+  outline: none;
+  font-size:13px;
+  color: #0f172a;
+  background: white;
+  margin-bottom:8px;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+#input-el:focus {
+  box-shadow: 0 6px 18px rgba(30,144,255,0.08);
+  border-color: var(--accent-1);
+}
+
+/* --- Button group --- */
+.btn-row {
+  display:flex;
+  gap:8px;
+  margin-bottom:10px;
+}
+
+button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:9px 12px;
+  border-radius:10px;
+  border: none;
+  cursor:pointer;
+  font-weight:600;
+  font-size:13px;
+  transition: transform .06s ease, box-shadow .08s ease;
+  user-select: none;
+}
+
+/* Primary (Save / Tab) */
+.btn-primary {
+  background: linear-gradient(180deg,var(--accent-1), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 6px 12px rgba(30,144,255,0.12);
+  flex:1;
+}
+
+/* Secondary (Delete) */
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  flex:0 0 auto;
+  padding:9px 10px;
+}
+
+/* micro interactions */
+button:active { transform: translateY(1px) scale(.998); }
+button:hover { filter:brightness(.98); }
+
+/* Icon-only small button (if you want icons) */
+.icon-btn {
+  width:40px;
+  height:40px;
+  padding:0;
+  border-radius:10px;
+  display:inline-grid;
+  place-items:center;
+}
+
+/* --- List of saved links --- */
+#ul-el {
+  list-style:none;
+  padding-left:0;
+  margin: 0;
+  max-height: 260px; /* allows scrolling */
+  overflow:auto;
+}
+
+#ul-el li {
+  margin-bottom:6px;
+  background: #fff;
+  padding:8px 10px;
+  border-radius:8px;
+  border: 1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+
+/* Link text */
+#ul-el a {
+  color: var(--accent-1);
+  text-decoration:none;
+  font-size:13px;
+  overflow:hidden;
+  display:inline-block;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  max-width: 220px;
+}
+
+/* small domain / meta on right */
+.meta {
+  color: var(--muted);
+  font-size:12px;
+  margin-left:8px;
+  min-width: 48px;
+  text-align:right;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Empty state */
+.empty {
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  padding:18px 6px;
+}
+
+/* --- Accessibility / responsive --- */
+@media (max-width:340px) {
+  html, body { width:320px; padding:10px; }
+  #logo { width:48px; height:48px; border-radius:10px; }
+  #ul-el a { max-width: 150px; }
+}
